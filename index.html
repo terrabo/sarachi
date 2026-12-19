@@ -189,11 +189,11 @@ footer.band{padding-block:28px}
     <div class="bars" id="bars"></div>
     <div class="scroll" style="margin-top:14px">
      <table id="tbl">
-      <thead><tr><th>年額</th><th>今のまま</th><th>更地（少なめ）</th><th>更地（多め）</th></tr></thead>
+      <thead><tr><th>年額</th><th>今のまま</th><th>更地にしたあと</th><th>差額</th></tr></thead>
       <tbody></tbody>
      </table>
     </div>
-    <p class="hint">「少なめ」「多め」の幅が出る理由は、下の「計算のしかた」をご覧ください。実際の額は、多くの場合この間に入ります。</p>
+    <p class="hint">200㎡までの住宅用地は、更地にすると土地の固定資産税が約4.2倍になります（課税標準額が評価額の1/6から70%へ）。仙台市の窓口でも同じ説明を受けています。</p>
    </div>
 
    <div class="card">
@@ -248,12 +248,11 @@ footer.band{padding-block:28px}
    </ul>
   </details>
   <details>
-   <summary>更地にしたあとの計算（「少なめ」と「多め」の幅について）</summary>
+   <summary>更地にしたあとの計算</summary>
    <ul>
-    <li>更地になると住宅用地の特例がなくなり、「非住宅用地（商業地等）」として計算します。ただし、いきなり評価額そのままにはならず、<b>負担調整措置</b>で、課税標準額は評価額の70%が上限になります。</li>
-    <li><b>多め</b>：課税標準額＝評価額×70%（上限）で計算。地方税法では、用途が変わった土地などは近くの似た土地（類似土地）の水準に合わせて計算されることがあり、その水準が上限の70%のときの額です。</li>
-    <li><b>少なめ</b>：今年度の課税標準額（住宅用地の特例で下がった額）をもとに、負担調整措置の式（負担水準60%未満なら「前年度の課税標準額＋評価額×5%」、ただし評価額の20%〜60%の範囲）で計算した額です。この場合、その後も毎年、評価額の5%ずつ上がっていきます。</li>
-    <li>どちらで計算されるかは土地の状況や年度によって違うため、幅でお示ししています。</li>
+    <li>更地になると住宅用地の特例がなくなり、「非住宅用地（商業地等）」として計算します。課税標準額は、負担調整措置の上限である<b>評価額の70%</b>で計算しています。</li>
+    <li>200㎡までの部分（今は評価額の1/6）は約4.2倍、200㎡を超える部分（今は1/3）は約2.1倍になります。都市計画税は200㎡までの部分が約2.1倍、超える部分が約1.05倍です。</li>
+    <li>仙台市の窓口でも、200㎡以下の住宅用地を更地にすると土地の固定資産税は4.2倍になると確認しています（2026年12月）。</li>
    </ul>
   </details>
   <details>
@@ -292,16 +291,9 @@ function num(id){
 const floorTo=(x,u)=>Math.floor(x/u)*u;
 const tax=(base,rate)=>floorTo(floorTo(base,1000)*rate,100);
 
-// 非住宅用地（商業地等）の負担調整：前年度課税標準額 prev、評価額 v
-function nonRes(prev,v){
-  if(v<=0) return 0;
-  const lvl=prev/v;
-  if(lvl>0.7) return v*0.7;
-  if(lvl>=0.6) return prev;
-  return Math.min(Math.max(prev+v*0.05,v*0.2),v*0.6);
-}
-
 // 計算本体（テストからも使えるように公開）
+// 更地にしたあと：住宅用地の特例がなくなり、非住宅用地として課税標準額＝評価額×70%（負担調整の上限）
+// 仙台市の窓口でも「200㎡以下の住宅用地を更地にすると土地の固定資産税は4.2倍（=70%÷1/6）」と確認（2026-12）
 function calc(inp){
   const {v,a,small,gen,kf,kt,bv,city}=inp;
   let s=small, g=gen;
@@ -313,14 +305,10 @@ function calc(inp){
   const baseF=kf!=null?kf:vs/6+vg/3+vn*0.7;
   const baseT=kt!=null?kt:vs/3+vg*2/3+vn*0.7;
   const now={landF:tax(baseF,RATE_F), landT:city?tax(baseT,RATE_T):0, bldF:tax(bv||0,RATE_F), bldT:city?tax(bv||0,RATE_T):0};
-  const loF=nonRes(baseF,v), loT=nonRes(baseT,v);
-  const lo={landF:tax(loF,RATE_F), landT:city?tax(loT,RATE_T):0, bldF:0, bldT:0};
-  const hi={landF:tax(v*0.7,RATE_F), landT:city?tax(v*0.7,RATE_T):0, bldF:0, bldT:0};
-  // 少なめの場合の、その後の上がり方（5年分）
-  const steps=[]; let pf=baseF, pt=baseT;
-  for(let i=0;i<5;i++){ pf=nonRes(pf,v); pt=nonRes(pt,v); steps.push(tax(pf,RATE_F)+(city?tax(pt,RATE_T):0)); }
+  const aF=Math.max(v*0.7,baseF), aT=Math.max(v*0.7,baseT);
+  const after={landF:tax(aF,RATE_F), landT:city?tax(aT,RATE_T):0, bldF:0, bldT:0};
   const tot=o=>o.landF+o.landT+o.bldF+o.bldT;
-  return {now,lo,hi,totNow:tot(now),totLo:Math.min(tot(lo),tot(hi)),totHi:Math.max(tot(lo),tot(hi)),loBase:{f:loF,t:loT},baseF,baseT,steps,parts:{s,g,n}};
+  return {now,after,totNow:tot(now),totAfter:tot(after),baseF,baseT,afterBaseF:aF,parts:{s,g,n}};
 }
 window.TERRABO_calc=calc;
 
@@ -351,29 +339,24 @@ function render(){
     $('kNow').textContent='—'; $('kAfter').textContent='—'; $('bars').innerHTML=''; tb.innerHTML=''; return;
   }
   const r=calc(inp);
-  const dLo=r.totLo-r.totNow, dHi=r.totHi-r.totNow;
+  const d=r.totAfter-r.totNow;
   const sign=x=>x>=0?'＋':'−';
-  if(Math.round(dLo/1000)===Math.round(dHi/1000)){
-    $('up').innerHTML=`${sign(dHi)}${man(Math.abs(dHi))}<small>万円／年</small>`;
-    $('upMonth').textContent=`月あたり 約${yen(Math.abs(dHi)/12)}円${dHi>=0?'の負担増':'の負担減'}`;
-  }else{
-    $('up').innerHTML=`${sign(dLo)}${man(Math.abs(dLo))}<span class="tilde">〜</span>${sign(dHi)}${man(Math.abs(dHi))}<small>万円／年</small>`;
-    $('upMonth').textContent=`月あたり ${sign(dLo)}${yen(Math.abs(dLo)/12)}〜${sign(dHi)}${yen(Math.abs(dHi)/12)}円（＋は負担増、−は負担減）`;
-  }
+  $('up').innerHTML=`${sign(d)}${man(Math.abs(d))}<small>万円／年</small>`;
+  const ratio=r.now.landF>0?r.after.landF/r.now.landF:0;
+  $('upMonth').textContent=`月あたり 約${yen(Math.abs(d)/12)}円${d>=0?'の負担増':'の負担減'}${ratio?`／土地の固定資産税は 約${(Math.round(ratio*10)/10).toFixed(1)}倍`:''}`;
   $('kNow').textContent=`${yen(r.totNow)}円`;
-  $('kAfter').textContent=r.totLo===r.totHi?`${yen(r.totHi)}円`:`${yen(r.totLo)}〜${yen(r.totHi)}円`;
-  const mx=Math.max(r.totNow,r.totHi,1);
-  const bar=(lab,val,cls,extra='')=>`<div class="bar"><div class="top"><span>${lab}</span><b>${yen(val)}円</b></div><div class="track"><div class="fill ${cls}" style="width:${val/mx*100}%"></div></div>${extra}</div>`;
-  $('bars').innerHTML=bar('今のまま（建物あり）',r.totNow,'')+bar('更地（少なめ）',r.totLo,'lo')+bar('更地（多め）',r.totHi,'hi');
-  const row=(lab,k,cls='')=>`<tr class="${cls}"><td>${lab}</td><td class="n">${yen(k(r.now))}</td><td class="n">${yen(k(r.lo))}</td><td class="n">${yen(k(r.hi))}</td></tr>`;
+  $('kAfter').textContent=`${yen(r.totAfter)}円`;
+  const mx=Math.max(r.totNow,r.totAfter,1);
+  const bar=(lab,val,cls)=>`<div class="bar"><div class="top"><span>${lab}</span><b>${yen(val)}円</b></div><div class="track"><div class="fill ${cls}" style="width:${val/mx*100}%"></div></div></div>`;
+  $('bars').innerHTML=bar('今のまま（建物あり）',r.totNow,'')+bar('更地にしたあと（土地のみ）',r.totAfter,'hi');
+  const row=(lab,k,cls='')=>{const x=k(r.now),y=k(r.after);return `<tr class="${cls}"><td>${lab}</td><td class="n">${yen(x)}</td><td class="n">${yen(y)}</td><td class="n">${y-x>=0?'＋':'−'}${yen(Math.abs(y-x))}</td></tr>`;};
   tb.innerHTML=
     row('土地 固定資産税',o=>o.landF)+
     (state.city?row('土地 都市計画税',o=>o.landT):'')+
     row('建物 固定資産税',o=>o.bldF)+
     (state.city?row('建物 都市計画税',o=>o.bldT):'')+
     row('合計（円）',o=>o.landF+o.landT+o.bldF+o.bldT,'sum')+
-    `<tr><td>土地の課税標準額（固定）</td><td class="n">${yen(floorTo(r.baseF,1000))}</td><td class="n">${yen(floorTo(r.loBase.f,1000))}</td><td class="n">${yen(floorTo(v*0.7,1000))}</td></tr>`+
-    `<tr><td colspan="4" style="text-align:left;color:var(--sub);font-size:13px">「少なめ」で計算された場合、その後は毎年上がります（土地の税額の合計）：${r.steps.map((x,i)=>`${i+1}年目 ${yen(x)}円`).join('、')}（評価額が変わらない場合）</td></tr>`;
+    `<tr><td>土地の課税標準額（固定）</td><td class="n">${yen(floorTo(r.baseF,1000))}</td><td class="n">${yen(floorTo(r.afterBaseF,1000))}</td><td></td></tr>`;
 }
 
 seg('mode','mode'); seg('city','city');
