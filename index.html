@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>家を解体して更地にしたら固定資産税はいくら？｜仙台市の土地 税金シミュレーター</title>
-<meta name="description" content="固定資産税の課税明細書の数字を入れると、今のまま（建物あり）と更地にしたあとの土地の固定資産税・都市計画税を並べて表示します。仙台市の税率で計算。入力した数字はどこにも送信・保存されません。TERRABO（株式会社不動産Ｌａｂ）">
+<title>家を解体して更地にしたら固定資産税はいくら？｜宮城県の土地 税金シミュレーター</title>
+<meta name="description" content="固定資産税の課税明細書の数字を入れると、今のまま（建物あり）と更地にしたあとの土地の固定資産税・都市計画税を並べて表示します。仙台市など宮城県内35市町村の税率で計算。入力した数字はどこにも送信・保存されません。TERRABO（株式会社不動産Ｌａｂ）">
 <meta name="robots" content="index,follow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -113,6 +113,31 @@ footer.band{padding-block:28px}
 .fig{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;font-size:11.5px;margin-top:8px}
 .fig div{background:#fff;border:1px solid var(--line);border-radius:6px;padding:6px 4px;text-align:center;line-height:1.35}
 .fig div.on{border:2px solid var(--orange);font-weight:700}
+.sel{display:flex;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:10px;min-height:50px;padding:0 8px}
+.sel:focus-within{border-color:var(--teal);outline:3px solid color-mix(in srgb,var(--teal) 30%,transparent)}
+.sel select{border:0;background:transparent;font:inherit;font-size:18px;font-weight:700;color:var(--ink);width:100%;padding:10px 4px;cursor:pointer}
+.sel select:focus{outline:none}
+.rate{font-size:13.5px;margin:6px 0 0;color:var(--ink)}
+.rate b{color:var(--deep)}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;margin-top:6px;cursor:pointer}
+.chk input{width:18px;height:18px;margin-top:2px;accent-color:var(--teal)}
+.warnbox{background:#fff7ec;border:1.5px solid var(--orange);border-radius:10px;padding:8px 12px;font-size:13.5px;margin-top:8px}
+.drop{display:block;border:2.5px dashed var(--teal);background:var(--card);border-radius:14px;padding:16px;text-align:center;cursor:pointer;margin-bottom:16px}
+.drop.on{background:color-mix(in srgb,var(--teal) 10%,#fff)}
+.drop b{display:block;font-size:17px;color:var(--deep)}
+.drop span{display:block;font-size:13px;color:var(--sub);margin-top:2px}
+.drop .pick{display:inline-block;margin-top:10px;background:var(--teal);color:#fff;border-radius:999px;padding:8px 18px;font-weight:700;font-size:15px}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.drop:focus-within{outline:3px solid var(--orange);outline-offset:2px}
+.ocr{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin:-6px 0 16px;font-size:14px}
+.ocr .prog{height:8px;background:var(--mint);border-radius:4px;overflow:hidden;margin-top:6px}
+.ocr .prog i{display:block;height:100%;background:var(--teal);width:0;transition:width .2s}
+.ocr ul{list-style:none;padding:0;margin:8px 0}
+.ocr li{margin:4px 0}
+.ocr label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+.ocr input[type=checkbox]{width:18px;height:18px;margin-top:2px;accent-color:var(--teal)}
+.ocr .go{border:0;background:var(--orange);color:#fff;font:inherit;font-weight:900;border-radius:10px;padding:10px 16px;cursor:pointer;width:100%;min-height:46px}
+.ocr .line{display:inline-block;margin-top:8px;color:var(--orange-deep);font-weight:700}
 @media(max-width:480px){.fig{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
@@ -130,10 +155,32 @@ footer.band{padding-block:28px}
  <div class="wrap app">
   <form id="f" autocomplete="off" novalidate>
    <h2>明細書の数字を入れる</h2>
+   <label class="drop" id="drop">
+    <b>📷 明細書の写真・PDFから自動で入れる</b>
+    <span>ここに写真やPDFをドラッグするか、ボタンから選んでください（スマホはその場で撮影もできます）</span>
+    <span>写真はこの端末の中だけで読み取ります。どこにも送信しません</span>
+    <span>読み取りがうまくいかないときは、<a href="https://lin.ee/qIx3wkI" style="color:var(--orange-deep);font-weight:700">LINEで写真を送ってください</a>。こちらで計算します</span>
+    <span class="pick">写真・PDFを選ぶ</span>
+    <input type="file" id="file" accept="image/*,application/pdf" multiple>
+   </label>
+   <div class="ocr" id="ocr" hidden aria-live="polite"></div>
    <fieldset><legend>入力のしかた</legend>
     <div class="seg" id="mode">
      <button type="button" data-v="easy">かんたん<small>評価額と面積だけ</small></button>
      <button type="button" data-v="full">くわしく<small>明細書の項目どおり</small></button>
+    </div>
+   </fieldset>
+
+   <fieldset><label class="t" for="muni">土地のある市町村<span class="where">宮城県内の35市町村から選べます。税率と問い合わせ先が切り替わります</span></label>
+    <div class="sel"><select id="muni"></select></div>
+    <p class="rate" id="rateTxt"></p>
+    <div class="warnbox" id="rateWarn" hidden></div>
+    <label class="chk"><input type="checkbox" id="manual"><span>税率を自分で入れる（明細書・納税通知書の税率に合わせたいとき）</span></label>
+    <div class="row" id="manualWrap" hidden style="margin-top:8px">
+     <fieldset style="margin:0"><label class="t" for="rf">固定資産税の税率</label>
+      <div class="inp"><input id="rf" type="text" inputmode="decimal" placeholder="例 1.4"><span>%</span></div></fieldset>
+     <fieldset style="margin:0"><label class="t" for="rt">都市計画税の税率</label>
+      <div class="inp"><input id="rt" type="text" inputmode="decimal" placeholder="かけていなければ 0"><span>%</span></div></fieldset>
     </div>
    </fieldset>
 
@@ -160,9 +207,10 @@ footer.band{padding-block:28px}
     <p class="hint" style="margin:-8px 0 14px">明細書に「前年度課税標準額」も並んでいる場合がありますが、入れるのは<b>今年度の「課税標準額」</b>です。更地にした翌年度は、これが「前年度の額」になって計算に使われます。</p>
    </div>
 
-   <fieldset><legend>都市計画税</legend>
+   <p class="hint" id="noCity" hidden style="margin:0 0 14px"></p>
+   <fieldset id="cityWrap"><legend>都市計画税</legend>
     <div class="seg" id="city">
-     <button type="button" data-v="1">かかっている<small>市街化区域（多くの住宅地）</small></button>
+     <button type="button" data-v="1">かかっている<small id="cityArea">市街化区域（多くの住宅地）</small></button>
      <button type="button" data-v="0">かかっていない<small>市街化調整区域など</small></button>
     </div>
    </fieldset>
@@ -193,7 +241,7 @@ footer.band{padding-block:28px}
       <tbody></tbody>
      </table>
     </div>
-    <p class="hint">200㎡までの住宅用地は、更地にすると土地の固定資産税が約4.2倍になります（課税標準額が評価額の1/6から70%へ）。仙台市の窓口でも同じ説明を受けています。</p>
+    <p class="hint">200㎡までの住宅用地は、更地にすると土地の固定資産税が約4.2倍になります（課税標準額が評価額の1/6から70%へ）。全国共通のしくみで、仙台市の窓口でも同じ説明を受けています。</p>
    </div>
 
    <div class="card">
@@ -201,7 +249,7 @@ footer.band{padding-block:28px}
     <ol class="pts">
      <li><b>1月1日の状態で、その年度の税金が決まります。</b>年の途中で解体しても、その年度は「建物あり」のまま。1月1日に更地なら、その年度から更地の税金です。</li>
      <li><b>令和9年度（2027年度）は評価替えの年です。</b>土地の評価額が見直されるので、今の明細書の数字で計算した額とは変わることがあります。</li>
-     <li><b>このページの数字は目安です。</b>正確な額は、仙台市の固定資産税課（宮城野区・若林区の土地は 022-214-8689）でご確認ください。</li>
+     <li><b>このページの数字は目安です。</b>正確な額は、<span id="contact">お住まいの市町村の固定資産税の担当課</span>でご確認ください。</li>
     </ol>
     <div class="callout"><p>空き家のまま放っておくと、市から「特定空家」「管理不全空家」として勧告を受けた時点で、<b>建物があっても</b>この特例が外れます。解体・売却・活用のどれがよいかは、早めに比べておくのがおすすめです。</p></div>
     <p style="margin:14px 0 0;font-weight:700"><a href="#soudan" style="color:var(--orange-deep)">解体費の目安と「売ったときの手取り比較」を無料でお作りします →</a></p>
@@ -229,7 +277,7 @@ footer.band{padding-block:28px}
   </div>
   <div class="ctas">
    <a class="btn tel" href="tel:0222006626">電話で相談する<span>022-200-6626（8:30〜18:00）</span></a>
-   <a class="btn" href="https://lin.ee/qIx3wkI">LINEで相談する<span>写真や明細書を送って気軽に質問</span></a>
+   <a class="btn" href="https://lin.ee/qIx3wkI">LINEで相談する<span>明細書の写真を送れば、こちらで計算してお返事します</span></a>
    <a class="btn" href="https://www.terrabo.co.jp/baikyaku/">空き家・土地・相続の売却相談<span>TERRABOの売却相談ページへ</span></a>
   </div>
   <p style="margin-top:14px;font-size:14px">LINEで明細書の写真を送っていただく場合、お名前や住所の部分は隠していただいてかまいません。</p>
@@ -252,22 +300,25 @@ footer.band{padding-block:28px}
    <ul>
     <li>更地になると住宅用地の特例がなくなり、「非住宅用地（商業地等）」として計算します。課税標準額は、負担調整措置の上限である<b>評価額の70%</b>で計算しています。</li>
     <li>200㎡までの部分（今は評価額の1/6）は約4.2倍、200㎡を超える部分（今は1/3）は約2.1倍になります。都市計画税は200㎡までの部分が約2.1倍、超える部分が約1.05倍です。</li>
-    <li>仙台市の窓口でも、200㎡以下の住宅用地を更地にすると土地の固定資産税は4.2倍になると確認しています（2026年12月）。</li>
+    <li>この計算は地方税法で決まっている全国共通のしくみです。仙台市の窓口でも、200㎡以下の住宅用地を更地にすると土地の固定資産税は4.2倍になると確認しています（2026年12月）。</li>
    </ul>
   </details>
   <details>
    <summary>税率・端数・計算に入れていないもの</summary>
    <ul>
-    <li>税率：固定資産税1.4%、都市計画税0.3%（仙台市）。課税標準額の1,000円未満、税額の100円未満は切り捨てています。</li>
+    <li>税率：<span id="rateNote">選んだ市町村の税率</span>。課税標準額の1,000円未満、税額の100円未満は切り捨てています。</li>
+    <li>都市計画税は、市町村の中でも市街化区域・用途地域など決まった区域の土地にだけかかります。明細書に都市計画税の欄がなければ「かかっていない」を選んでください。</li>
     <li>入れていないもの：土地の免税点（同じ区内の土地の課税標準額の合計が30万円未満）、土地が何筆かあって筆ごとに状況が違う場合の細かい計算、マンション・店舗併用住宅の割合、新築住宅の減額、解体後に建て替える場合の特例（住宅建替え中の土地）。</li>
     <li>負担調整措置は令和8年度までの仕組みで計算しています。令和9年度以降の扱いは税制改正で決まります。</li>
-    <li>実際の税額を保証するものではありません。売却・解体のご判断は、仙台市の窓口や専門家にもご確認ください。</li>
+    <li>写真・PDFからの自動入力は、読み取りのしくみ（Tesseract.js・pdf.js）をネット（jsDelivr）から読み込み、お使いの端末の中で文字を読み取ります。写真・PDF・数字はどこにも送りません。読み取りは数字の関係（評価額と課税標準額など）から項目を見分けるしくみのため、まちがえることがあります。入力されたら明細書と見くらべてください。</li>
+    <li>実際の税額を保証するものではありません。売却・解体のご判断は、市町村の窓口や専門家にもご確認ください。</li>
    </ul>
   </details>
   <h3 style="color:var(--ink);margin-top:18px">出典</h3>
   <ul>
-   <li>仙台市「<a href="https://www.city.sendai.jp/sisanze-chose/kurashi/tetsuzuki/zekin/kekaku/tebiki/aramashi.html">固定資産税・都市計画税について</a>」（税率、住宅用地の特例、賦課期日、問い合わせ先）</li>
-   <li>仙台市「<a href="https://www.city.sendai.jp/sisanze-chose/kurashi/tetsuzuki/zekin/kekaku/tebiki/futanchose.html">税の負担調整措置について</a>」（住宅用地・非住宅用宅地の課税標準額の求め方）</li>
+   <li id="srcMuni">選んだ市町村の公式ページ（税率・問い合わせ先）</li>
+   <li>仙台市「<a href="https://www.city.sendai.jp/sisanze-chose/kurashi/tetsuzuki/zekin/kekaku/tebiki/aramashi.html">固定資産税・都市計画税について</a>」（住宅用地の特例、賦課期日）</li>
+   <li>仙台市「<a href="https://www.city.sendai.jp/sisanze-chose/kurashi/tetsuzuki/zekin/kekaku/tebiki/futanchose.html">税の負担調整措置について</a>」（住宅用地・非住宅用宅地の課税標準額の求め方。全国共通のしくみ）</li>
    <li>地方税法 第349条の3の2・第702条の3（住宅用地の特例）、附則第17条（前年度課税標準額・比準課税標準額・地目の変換等）、附則第18条・第25条（商業地等の負担調整）（<a href="https://laws.e-gov.go.jp/law/325AC0000000226">e-Gov法令検索</a>）</li>
   </ul>
   <p style="margin-top:18px">TERRABO（株式会社不動産Ｌａｂ）｜宮城県仙台市宮城野区｜TEL <a href="tel:0222006626">022-200-6626</a>｜<a href="https://www.terrabo.co.jp/">www.terrabo.co.jp</a></p>
@@ -278,8 +329,10 @@ footer.band{padding-block:28px}
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const RATE_F=0.014, RATE_T=0.003;
-const state={mode:'easy',city:1};
+// 宮城県35市町村の税率（%）。f=固定資産税、t=都市計画税（0=かけていない、null=要確認）
+// 各市町村の公式ページで確認（2026年12月）。確かめられなかったものは null のまま＝利用者が手入力
+const MUNI=/*MUNI_DATA*/[{"n":"仙台市","f":1.4,"t":0.3,"area":"市街化区域","tel":"固定資産税課（土地：青葉区 022-214-8596、泉区 022-214-8597、宮城野区・若林区 022-214-8689、太白区 022-214-8690）","url":"https://www.city.sendai.jp/sisanze-chose/kurashi/tetsuzuki/zekin/kekaku/tebiki/aramashi.html"},{"n":"石巻市","f":1.4,"t":0.3,"area":"市街化区域","tel":"資産税課 土地係 0225-95-1111（代表）","url":"https://www.city.ishinomaki.lg.jp/cont/10303400/6247/6247.html"},{"n":"塩竈市","f":1.4,"t":0.3,"area":"市街化区域","tel":"税務課 固定資産税係 022-355-5934","url":"https://www.city.shiogama.miyagi.jp/soshiki/8/2810.html"},{"n":"気仙沼市","f":1.4,"t":0.2,"area":"用途地域と、市の条例で決めた区域","tel":"税務課 固定資産税係 0226-22-3405","url":"https://www1.g-reiki.net/kesennuma.miyagi/reiki_honbun/c206RG00000336.html"},{"n":"白石市","f":1.4,"t":0.2,"area":"市の条例で決めた区域","tel":"税務課 0224-22-1313","url":"https://www.city.shiroishi.miyagi.jp/soshiki/8/1443.html"},{"n":"名取市","f":1.4,"t":0.3,"area":"市街化区域","tel":"税務課 固定資産税係 022-724-7112","url":"https://www.city.natori.miyagi.jp/page/1514.html"},{"n":"角田市","f":1.4,"t":0.3,"area":"市の条例で決めた区域","tel":"税務課 0224-63-2114","url":"https://www.city.kakuda.lg.jp/soshiki/6/706.html"},{"n":"多賀城市","f":1.4,"t":0.3,"area":"市街化区域","tel":"税務課 固定資産税係 022-368-1371","url":"https://www.city.tagajo.miyagi.jp/kote/kurashi/zekin/toshi.html"},{"n":"岩沼市","f":1.4,"t":0.3,"area":"市街化区域","tel":"市民・税務課 固定資産税係 0223-23-0732","url":"https://www.city.iwanuma.miyagi.jp/kurashi/zei/kozai-tozei/kozei-tozei.html"},{"n":"登米市","f":1.4,"t":0,"area":"","tel":"総務部 税務課 固定資産税係 0220-22-2163","url":"https://www.city.tome.miyagi.jp/reiki_int/reiki_honbun/r234RG00000180.html"},{"n":"栗原市","f":1.4,"t":null,"area":"","tel":"総務部 税務課 0228-22-1121","url":"https://www.kuriharacity.jp/w005/010/010/010/030/010/1204.html"},{"n":"東松島市","f":1.4,"t":0,"area":"","tel":"税務課 固定資産税係 0225-82-1111","url":"https://www.city.higashimatsushima.miyagi.jp/kurashi/tetsuduki-sodan/zeikin/koteishisanzei/koteishisanzei.html"},{"n":"大崎市","f":1.4,"t":0.3,"area":"市の条例で決めた区域（古川・三本木・鹿島台・岩出山の一部）","tel":"税務課 土地担当 0229-88-0310","url":"https://www.city.osaki.miyagi.jp/shisei/soshikikarasagasu/somubu/zeimuka/5/2/6/3405.html"},{"n":"富谷市","f":1.4,"t":0,"area":"","tel":"税務課 固定資産税担当 022-358-3119","url":"https://www.tomiya-city.miyagi.jp/kurashi/zeikin/koteishisan/koteishisan.html"},{"n":"蔵王町","f":1.4,"t":0,"area":"","tel":"町民税務課 0224-33-3002","url":"https://www.town.zao.miyagi.jp/section/chouminzeimu/zeikin/index.html"},{"n":"七ヶ宿町","f":1.4,"t":0,"area":"","tel":"町民税務課 税務係 0224-37-2193","url":"https://town.shichikashuku.miyagi.jp/life/zeikin/"},{"n":"大河原町","f":1.4,"t":0.3,"area":"町の条例で決めた字の区域","tel":"税務課 0224-53-2113","url":"https://www.town.ogawara.miyagi.jp/1098.htm"},{"n":"村田町","f":1.4,"t":0,"area":"","tel":"税務課 資産税班 0224-83-6403","url":"http://www.town.murata.miyagi.jp/kurashi/chouzei/koteishisanzei/index.html"},{"n":"柴田町","f":1.4,"t":0.3,"area":"都市計画区域内（宅地等）","tel":"税務課 固定資産税班 0224-55-2116","url":"https://www.town.shibata.miyagi.jp/index.cfm/75,26683,132,361,html"},{"n":"川崎町","f":1.4,"t":null,"area":"","tel":"税務課 賦課係 0224-84-2113","url":"https://www.town.kawasaki.miyagi.jp/soshiki/zeimu/113.html"},{"n":"丸森町","f":1.4,"t":null,"area":"","tel":"役場 0224-72-2111","url":"https://www.town.marumori.miyagi.jp/life/detail.php?content=636"},{"n":"亘理町","f":1.4,"t":0.2,"area":"都市計画区域内","tel":"税務課 課税班 0223-34-1112","url":"https://www.town.watari.miyagi.jp/life/detail.php?content=618"},{"n":"山元町","f":1.4,"t":null,"area":"","tel":"税務課 課税班 0223-37-1114","url":"https://www.town.yamamoto.miyagi.jp/soshiki/8/8751.html"},{"n":"松島町","f":1.4,"t":0.2,"area":"市街化区域","tel":"財務課 税務班 022-354-5703","url":"https://www.town.miyagi-matsushima.lg.jp/reiki_int/reiki_honbun/c221RG00000192.html"},{"n":"七ヶ浜町","f":1.4,"t":0.15,"area":"市街化区域と、市街化調整区域のうち下水道の使える区域","tel":"税務課 固定資産税係 022-357-7451","url":"https://www.shichigahama.com/benricho/otoiawase/kurashi2-060-6616.html"},{"n":"利府町","f":1.4,"t":0,"area":"","tel":"町民生活部 税務課 資産税係 022-767-2329","url":"https://www.town.rifu.miyagi.jp/gyosei/soshikikarasagasu/zeimu/kotei/2/1/704.html"},{"n":"大和町","f":1.4,"t":0.2,"area":"市街化区域","tel":"税務課 固定資産税係 022-345-1116","url":"https://www.town.taiwa.miyagi.jp/soshiki/zeimu/koteishisanzei/1279.html"},{"n":"大郷町","f":1.4,"t":0,"area":"","tel":"税務課 固定資産税係 022-359-5505","url":"https://www.town.miyagi-osato.lg.jp/soshiki/zeimu/zeigaku-keisan.html"},{"n":"大衡村","f":1.4,"t":0,"area":"","tel":"税務課 税務係 022-341-8513","url":"https://www.village.ohira.miyagi.jp/9/12/617.html"},{"n":"色麻町","f":1.4,"t":null,"area":"","tel":"税務会計課 固定資産税係 0229-65-2155","url":"https://www.town.shikama.miyagi.jp/soshiki/zeimu/2/2/435.html"},{"n":"加美町","f":1.4,"t":0,"area":"","tel":"税務課 0229-63-3114","url":"https://www.town.kami.miyagi.jp/soshikikarasagasu/zeimuka/zeikin/2/598.html"},{"n":"美里町","f":1.4,"t":0.2,"area":"都市計画区域内","tel":"税務課 固定資産税係 0229-33-2115","url":"https://www.town.misato.miyagi.jp/03zeikin/koteishisan/2010-0830-1613-5.html"},{"n":"涌谷町","f":1.4,"t":0,"area":"","tel":"税務課 税務班 0229-43-2114","url":"https://www.town.wakuya.miyagi.jp/kurashi/zekin/toshikekaku.html"},{"n":"女川町","f":1.4,"t":0,"area":"","tel":"税務課 固定資産係 0225-54-3131","url":"https://town.onagawa.miyagi.jp/05_08_01_04.html"},{"n":"南三陸町","f":1.4,"t":0,"area":"","tel":"町民税務課 0226-46-2600（代表）","url":"https://www.town.minamisanriku.miyagi.jp/soshiki/1003/10/4/2032.html"}]/*END*/;
+const state={mode:'easy',city:1,muni:'仙台市'};
 
 // 全角数字・カンマを許して数値に
 function num(id){
@@ -289,13 +342,15 @@ function num(id){
   return Number.isFinite(v)&&v>=0?v:NaN;
 }
 const floorTo=(x,u)=>Math.floor(x/u)*u;
-const tax=(base,rate)=>floorTo(floorTo(base,1000)*rate,100);
+// 税率は%÷100で小数の誤差が出る（1.4/100=0.013999…）ので、掛けたあと1円未満を丸めてから100円未満を切り捨てる
+const tax=(base,rate)=>floorTo(Math.round(floorTo(base,1000)*rate*1e4)/1e4,100);
 
 // 計算本体（テストからも使えるように公開）
 // 更地にしたあと：住宅用地の特例がなくなり、非住宅用地として課税標準額＝評価額×70%（負担調整の上限）
 // 仙台市の窓口でも「200㎡以下の住宅用地を更地にすると土地の固定資産税は4.2倍（=70%÷1/6）」と確認（2026-12）
 function calc(inp){
   const {v,a,small,gen,kf,kt,bv,city}=inp;
+  const RATE_F=inp.fr!=null?inp.fr:0.014, RATE_T=inp.tr!=null?inp.tr:0.003;
   let s=small, g=gen;
   if(s==null&&g==null){ s=Math.min(a,200); g=Math.max(a-200,0); }
   s=s||0; g=g||0;
@@ -327,18 +382,47 @@ function paint(){
   $('fullWrap').hidden=state.mode!=='full';
 }
 
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pct=x=>`${Number(x).toLocaleString('ja-JP',{maximumFractionDigits:3})}%`;
+function muni(){ return MUNI.find(m=>m.n===state.muni)||{n:state.muni,f:null,t:null}; }
+// 使う税率を決める（手入力が優先。要確認の市町村は手入力が必須）
+function rates(){
+  const m=muni(), unknown=m.f==null||m.t==null, man=$('manual').checked;
+  if(man){ const f=num('rf'), t=num('rt'); return {fr:f==null||Number.isNaN(f)?null:f/100, tr:t==null||Number.isNaN(t)?null:t/100, man:true, bad:Number.isNaN(f)||Number.isNaN(t)}; }
+  if(unknown) return {fr:null,tr:null,man:false};
+  return {fr:m.f/100,tr:m.t/100,man:false};
+}
+function muniInfo(){
+  const m=muni(), unknown=m.f==null||m.t==null;
+  if(unknown&&!$('manual').checked){ $('manual').checked=true; }
+  $('manualWrap').hidden=!$('manual').checked;
+  $('rateWarn').hidden=!unknown;
+  $('rateWarn').textContent=unknown?`${m.n}の税率は、公式ページで確かめきれていません（要確認）。お手元の納税通知書・課税明細書の税率を入れてください。`:'';
+  const tTxt=m.t==null?'要確認':(m.t===0?'かけていません':`${pct(m.t)}${m.area?`（${m.area}）`:''}`);
+  $('rateTxt').innerHTML=`${esc(m.n)}の税率：固定資産税 <b>${m.f==null?'要確認':pct(m.f)}</b>／都市計画税 <b>${esc(tTxt)}</b>`;
+  $('cityArea').textContent=m.area||'市街化区域など';
+  $('contact').textContent=m.tel?`${m.n}の${m.tel}`:`${m.n}の固定資産税の担当課`;
+  $('rateNote').textContent=`固定資産税${m.f==null?'（要確認）':pct(m.f)}、都市計画税${tTxt}（${m.n}）`;
+  $('srcMuni').innerHTML=m.url?`${esc(m.n)}「<a href="${esc(m.url)}">${esc(m.title||'固定資産税・都市計画税')}</a>」（税率・問い合わせ先）`:`${esc(m.n)}：税率は公式ページで確かめられませんでした（要確認）`;
+}
+
 function render(){
   const v=num('val'), a=num('area');
   const full=state.mode==='full';
-  const inp={v,a,small:full?num('small'):null,gen:full?num('gen'):null,kf:full?num('kf'):null,kt:full?num('kt'):null,bv:num('bval')||0,city:state.city};
-  const bad=[v,a,inp.small,inp.gen,inp.kf,inp.kt,num('bval')].some(x=>Number.isNaN(x));
+  const R=rates();
+  const noT=R.tr===0;
+  $('cityWrap').hidden=noT; $('noCity').hidden=!noT;
+  $('noCity').textContent=noT?(R.man?'都市計画税の税率を0%にしたため、固定資産税だけで計算します。':`${muni().n}は都市計画税をかけていないため、固定資産税だけで計算します。`):'';
+  const inp={v,a,small:full?num('small'):null,gen:full?num('gen'):null,kf:full?num('kf'):null,kt:full?num('kt'):null,bv:num('bval')||0,city:noT?0:state.city,fr:R.fr,tr:R.tr};
+  const bad=[v,a,inp.small,inp.gen,inp.kf,inp.kt,num('bval')].some(x=>Number.isNaN(x))||R.bad;
   $('valErr').hidden=!bad; $('valErr').textContent=bad?'数字だけを入れてください（カンマは入れても大丈夫です）':'';
   const tb=document.querySelector('#tbl tbody');
-  if(bad||!v||!a){
-    $('up').textContent='—'; $('upMonth').textContent='土地の評価額と地積を入れると表示します';
+  const needRate=R.fr==null||(R.tr==null&&inp.city);
+  if(bad||!v||!a||needRate){
+    $('up').textContent='—'; $('upMonth').textContent=needRate&&!bad?'税率を入れると表示します':'土地の評価額と地積を入れると表示します';
     $('kNow').textContent='—'; $('kAfter').textContent='—'; $('bars').innerHTML=''; tb.innerHTML=''; return;
   }
-  const r=calc(inp);
+  const r=calc({...inp,tr:inp.city?inp.tr:0});
   const d=r.totAfter-r.totNow;
   const sign=x=>x>=0?'＋':'−';
   $('up').innerHTML=`${sign(d)}${man(Math.abs(d))}<small>万円／年</small>`;
@@ -352,14 +436,197 @@ function render(){
   const row=(lab,k,cls='')=>{const x=k(r.now),y=k(r.after);return `<tr class="${cls}"><td>${lab}</td><td class="n">${yen(x)}</td><td class="n">${yen(y)}</td><td class="n">${y-x>=0?'＋':'−'}${yen(Math.abs(y-x))}</td></tr>`;};
   tb.innerHTML=
     row('土地 固定資産税',o=>o.landF)+
-    (state.city?row('土地 都市計画税',o=>o.landT):'')+
+    (inp.city?row('土地 都市計画税',o=>o.landT):'')+
     row('建物 固定資産税',o=>o.bldF)+
-    (state.city?row('建物 都市計画税',o=>o.bldT):'')+
+    (inp.city?row('建物 都市計画税',o=>o.bldT):'')+
     row('合計（円）',o=>o.landF+o.landT+o.bldF+o.bldT,'sum')+
     `<tr><td>土地の課税標準額（固定）</td><td class="n">${yen(floorTo(r.baseF,1000))}</td><td class="n">${yen(floorTo(r.afterBaseF,1000))}</td><td></td></tr>`;
 }
 
 seg('mode','mode'); seg('city','city');
+// 市町村の選択肢（市・町村に分ける）
+const opt=list=>list.map(m=>`<option value="${esc(m.n)}">${esc(m.n)}${m.f==null||m.t==null?'（税率要確認）':''}</option>`).join('');
+$('muni').innerHTML=`<optgroup label="市">${opt(MUNI.filter(m=>m.n.endsWith('市')))}</optgroup><optgroup label="町村">${opt(MUNI.filter(m=>!m.n.endsWith('市')))}</optgroup>`;
+$('muni').value=state.muni;
+$('muni').addEventListener('change',()=>{state.muni=$('muni').value; const m=muni(); $('manual').checked=m.f==null||m.t==null; $('rf').value=''; $('rt').value=''; muniInfo(); render();});
+$('manual').addEventListener('change',()=>{const m=muni(); if(!$('manual').checked&&(m.f==null||m.t==null)) $('manual').checked=true; if($('manual').checked&&!$('rf').value&&m.f!=null){$('rf').value=m.f; $('rt').value=m.t==null?'':m.t;} muniInfo(); render();});
+['rf','rt'].forEach(id=>$(id).addEventListener('input',render));
+muniInfo();
+
+// ===== 明細書の写真・PDFから自動入力 =====
+// 画像はこの端末の中で読み取る（Tesseract.js / pdf.js をCDNから読み込むだけで、画像は送らない）
+// 表の位置ではなく「数字どうしの関係」で項目を見分ける：
+//   土地＝評価額V と 課税標準額kf（V/6〜V/3）が並び、都市計画税の課税標準額kt≒2×kf か、相当額≒kf×1.4% がある
+//   家屋＝評価額V と 相当額≒V×1.4% がある
+function parseNum(t){
+  t=String(t).replace(/[０-９．，]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/[^\d.,]/g,'');
+  if(!t||!/\d/.test(t)) return null;
+  if(/^\d{1,5}\.\d{2}$/.test(t)) return {n:Number(t),dec:true};
+  const d=t.replace(/[.,]/g,''); if(!d||d.length>12) return null;
+  return {n:Number(d),dec:false};
+}
+function extract(tokens){
+  const nums=[]; tokens.forEach(k=>{const p=parseNum(k.t); if(p) nums.push({...k,...p});});
+  const ints=nums.filter(n=>!n.dec);
+  const has=(x,tol)=>ints.some(n=>Math.abs(n.n-x)<=tol);
+  const uniq=[...new Set(ints.map(n=>n.n))].sort((a,b)=>b-a);
+  const nearArea=V=>{
+    let best=null;
+    nums.filter(n=>!n.dec&&n.n===V).forEach(o=>{
+      nums.filter(n=>n.dec&&n.x<o.x).forEach(d=>{
+        const dy=Math.abs(d.y-o.y), tol=Math.max(o.h||20,d.h||20)*0.9;
+        if(dy>tol) return;
+        const s=dy*3+(o.x-d.x)/40;
+        if(!best||s<best.s) best={s,n:d.n};
+      });
+    });
+    return best?best.n:null;
+  };
+  const used=new Set(), lands=[], blds=[];
+  for(const V of uniq){
+    if(V<100000||used.has(V)) continue;
+    let best=null;
+    for(const kf of uniq){
+      if(kf===V||used.has(kf)||kf<V/6-2||kf>V/3+2) continue;
+      const kt=uniq.find(x=>x!==V&&Math.abs(x-2*kf)<=3);
+      // 都市計画税がない市町村：課税標準額がちょうど1/6か1/3のときだけ認める（別の建物の数字との取り違えを防ぐ）
+      const exact=Math.abs(kf-V/6)<=2||Math.abs(kf-V/3)<=2;
+      const score=kt?2+(has(Math.floor(kf*0.014),1)?1:0):(exact&&has(Math.floor(kf*0.014),1)?1:0);
+      if(score&&(!best||score>best.score||(score===best.score&&Math.abs(kf-V/6)<Math.abs(best.kf-V/6)))) best={kf,kt,score};
+    }
+    if(best){ used.add(V); used.add(best.kf); if(best.kt) used.add(best.kt); lands.push({v:V,kf:best.kf,kt:best.kt||null,area:nearArea(V)}); }
+  }
+  for(const V of uniq){
+    if(V<10000||used.has(V)) continue;
+    if(has(Math.floor(V*0.014),1)){ used.add(V); blds.push({v:V,area:nearArea(V)}); }
+  }
+  return {lands,blds};
+}
+window.TERRABO_extract=extract;
+
+const loadScript=src=>new Promise((ok,ng)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>ng(new Error('load'));document.head.appendChild(s);});
+let tessWorker=null;
+async function getWorker(prog){
+  if(tessWorker) return tessWorker;
+  if(!window.Tesseract) await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js');
+  tessWorker=await Tesseract.createWorker('eng',1,{logger:m=>{if(m.status==='recognizing text') prog(m.progress);}});
+  await tessWorker.setParameters({tessedit_char_whitelist:'0123456789,.'});
+  return tessWorker;
+}
+function toCanvas(src,rot){
+  const w0=src.naturalWidth||src.width, h0=src.naturalHeight||src.height;
+  const k=Math.min(2600/Math.max(w0,h0),2.5);
+  const w=Math.round(w0*k), h=Math.round(h0*k), sw=rot%180?h:w, sh=rot%180?w:h;
+  const c=document.createElement('canvas'); c.width=sw; c.height=sh;
+  const g=c.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,sw,sh);
+  g.translate(sw/2,sh/2); g.rotate(rot*Math.PI/180); g.drawImage(src,-w/2,-h/2,w,h);
+  // 白黒（グレー）にする。コントラストを強めると写真では逆に読めなくなったので強めない
+  const im=g.getImageData(0,0,sw,sh), d=im.data;
+  for(let i=0;i<d.length;i+=4){ const y=0.299*d[i]+0.587*d[i+1]+0.114*d[i+2]; d[i]=d[i+1]=d[i+2]=y; }
+  g.putImageData(im,0,0);
+  return c;
+}
+async function ocrTokens(canvas,prog,psm){
+  const w=await getWorker(prog);
+  await w.setParameters({tessedit_pageseg_mode:psm});
+  const {data}=await w.recognize(canvas);
+  let words=data.words;
+  if(!words&&data.blocks) words=data.blocks.flatMap(b=>b.paragraphs.flatMap(p=>p.lines.flatMap(l=>l.words)));
+  return (words||[]).map(x=>({t:x.text,x:(x.bbox.x0+x.bbox.x1)/2,y:(x.bbox.y0+x.bbox.y1)/2,h:x.bbox.y1-x.bbox.y0}));
+}
+async function readImage(src,prog){
+  // 表のまま読む(6)で見つからなければ、ばらばらの文字として読む(11)。横向き・逆さの写真は回して読み直す
+  for(const rot of [0,90,270,180]){
+    const c=toCanvas(src,rot);
+    for(const psm of ['6','11']){
+      const r=extract(await ocrTokens(c,prog,psm));
+      if(r.lands.length||r.blds.length) return r;
+    }
+  }
+  return {lands:[],blds:[]};
+}
+let pdfjs=null;
+async function readPdf(file,prog){
+  if(!pdfjs){ pdfjs=await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs'); pdfjs.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs'; }
+  const doc=await pdfjs.getDocument({data:await file.arrayBuffer()}).promise;
+  const tokens=[]; let off=0;
+  for(let p=1;p<=Math.min(doc.numPages,10);p++){
+    const page=await doc.getPage(p), tc=await page.getTextContent(), vp=page.getViewport({scale:1});
+    tc.items.forEach(it=>{ if(!it.str||!it.str.trim()) return; it.str.trim().split(/\s+/).forEach((s,i)=>tokens.push({t:s,x:it.transform[4]+i*5,y:off+vp.height-it.transform[5],h:it.height||10})); });
+    off+=vp.height+50;
+  }
+  let r=extract(tokens);
+  if(r.lands.length||r.blds.length) return r;
+  // 文字の入っていないPDF（スキャン）は画像にして読む
+  const all={lands:[],blds:[]};
+  for(let p=1;p<=Math.min(doc.numPages,4);p++){
+    const page=await doc.getPage(p), vp=page.getViewport({scale:2.5}), c=document.createElement('canvas');
+    c.width=vp.width; c.height=vp.height; await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+    const x=await readImage(c,prog); all.lands.push(...x.lands); all.blds.push(...x.blds);
+  }
+  return all;
+}
+const fileImg=file=>new Promise((ok,ng)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>ok(im);im.onerror=()=>ng(new Error('img'));im.src=u;});
+
+const LINE_URL='https://lin.ee/qIx3wkI';
+const lineNote=`<a class="line" href="${LINE_URL}">うまく読めないときは、LINEで明細書の写真を送ってください。こちらで計算してお返事します →</a>`;
+let found={lands:[],blds:[]};
+function showFound(){
+  const o=$('ocr'), L=found.lands, B=found.blds;
+  if(!L.length&&!B.length){ o.innerHTML=`<b>明細書の数字を見つけられませんでした。</b><br>明るい場所で、明細書の表全体がまっすぐ写るように撮り直すか、下の欄に手で入れてください。<br>${lineNote}`; return; }
+  const a=x=>x==null?'面積は読み取れず':`${x.toLocaleString('ja-JP',{minimumFractionDigits:2})}㎡`;
+  o.innerHTML=`<b>読み取れた数字（${L.length}筆の土地・${B.length}棟の建物）</b><br><span class="hint" style="margin:0">ほかの物件の分も載っている場合は、チェックを外してください。入れたあとも、明細書と見くらべて確かめてください。</span><ul>`+
+   L.map((x,i)=>`<li><label><input type="checkbox" data-k="l${i}" checked><span>土地：評価額 <b>${yen(x.v)}円</b>・${a(x.area)}<br><small>課税標準額 ${yen(x.kf)}円${x.kt?`／都市計画税 ${yen(x.kt)}円`:''}</small></span></label></li>`).join('')+
+   B.map((x,i)=>`<li><label><input type="checkbox" data-k="b${i}" checked><span>建物：評価額 <b>${yen(x.v)}円</b>${x.area!=null?`・${a(x.area)}`:''}</span></label></li>`).join('')+
+   `</ul><button type="button" class="go" id="apply">この数字を入れる</button>${lineNote}`;
+  $('apply').addEventListener('click',applyFound);
+}
+function applyFound(){
+  const on=k=>$('ocr').querySelector(`[data-k="${k}"]`).checked;
+  const L=found.lands.filter((x,i)=>on('l'+i)), B=found.blds.filter((x,i)=>on('b'+i));
+  const sum=(arr,f)=>arr.reduce((s,x)=>s+f(x),0);
+  const r2=x=>Math.round(x*100)/100;
+  const fmt=x=>x.toLocaleString('ja-JP');
+  if(L.length){
+    const areaOK=L.every(x=>x.area!=null);
+    $('val').value=fmt(sum(L,x=>x.v));
+    $('area').value=areaOK?String(r2(sum(L,x=>x.area))):'';
+    $('kf').value=fmt(sum(L,x=>x.kf));
+    $('kt').value=L.every(x=>x.kt)?fmt(sum(L,x=>x.kt)):'';
+    if(areaOK){ const s=sum(L,x=>x.area*Math.min(1,Math.max(0,2-6*x.kf/x.v))); $('small').value=String(r2(s)); $('gen').value=String(r2(sum(L,x=>x.area)-s)); }
+    else { $('small').value=''; $('gen').value=''; }
+    state.mode='full';
+  }
+  $('bval').value=B.length?fmt(sum(B,x=>x.v)):$('bval').value;
+  paint(); render();
+  const miss=[]; if(L.length&&!L.every(x=>x.area!=null)) miss.push('地積'); if(!L.length) miss.push('土地の数字');
+  $('ocr').innerHTML=`<b>入力しました。</b>明細書と見くらべて、違うところは直してください。${miss.length?`<br><b style="color:#b3261e">${miss.join('・')}は読み取れなかったので、手で入れてください。</b>`:''}<br>${lineNote}`;
+  $('val').scrollIntoView({behavior:'smooth',block:'center'});
+}
+async function handleFiles(files){
+  const o=$('ocr'); o.hidden=false;
+  o.innerHTML='<b>読み取り中…</b> <span id="ocrMsg">はじめての時は、読み取りのしくみの準備に少し時間がかかります</span><div class="prog"><i id="ocrBar"></i></div>';
+  const prog=p=>{const b=$('ocrBar'); if(b) b.style.width=Math.round(p*100)+'%';};
+  found={lands:[],blds:[]};
+  try{
+    for(const f of files){
+      const r=f.type==='application/pdf'||/\.pdf$/i.test(f.name)?await readPdf(f,prog):await readImage(await fileImg(f),prog);
+      r.lands.forEach(x=>{ if(!found.lands.some(y=>y.v===x.v)) found.lands.push(x); });
+      r.blds.forEach(x=>{ if(!found.blds.some(y=>y.v===x.v)) found.blds.push(x); });
+    }
+    showFound();
+  }catch(e){
+    o.innerHTML=`<b>読み取りの準備ができませんでした。</b>インターネットにつながっているか確かめて、もう一度お試しください。下の欄に手で入れることもできます。<br>${lineNote}`;
+  }
+}
+$('file').addEventListener('change',e=>{ if(e.target.files.length) handleFiles([...e.target.files]); e.target.value=''; });
+const dz=$('drop');
+['dragenter','dragover'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault(); dz.classList.add('on');}));
+['dragleave','drop'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault(); dz.classList.remove('on');}));
+dz.addEventListener('drop',e=>{ const fs=[...e.dataTransfer.files].filter(f=>/^image\/|pdf$/.test(f.type)||/\.pdf$/i.test(f.name)); if(fs.length) handleFiles(fs); });
+window.TERRABO_handleFiles=handleFiles;
+window.TERRABO_showFound=r=>{found=r; $('ocr').hidden=false; showFound();}; // 確認用
+
 ['val','area','small','gen','kf','kt','bval'].forEach(id=>$(id).addEventListener('input',render));
 // 金額欄はフォーカスを外したらカンマ区切りに
 ['val','kf','kt','bval'].forEach(id=>$(id).addEventListener('blur',()=>{const x=num(id); if(x!=null&&!Number.isNaN(x)) $(id).value=x.toLocaleString('ja-JP');}));
