@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>家を解体して更地にしたら固定資産税はいくら？｜仙台市の土地 税金シミュレーター</title>
+<meta name="description" content="固定資産税の課税明細書の数字を入れると、今のまま（建物あり）と更地にしたあとの土地の固定資産税・都市計画税を並べて表示します。仙台市の税率で計算。入力した数字はどこにも送信・保存されません。TERRABO（株式会社不動産Ｌａｂ）">
+<meta name="robots" content="index,follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--teal:#0a7c92;--deep:#085f70;--mint:#e3f4ee;--orange:#ef7d22;--orange-deep:#c95e0c;
+--ink:#16292d;--sub:#4b6266;--line:#c9e2dc;--card:#fff;--bg:#fff}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,52px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1120px;margin:0 auto}
+header.band{background:var(--teal);color:#fff;padding-block:clamp(20px,3vw,36px)}
+.brand{font-weight:900;letter-spacing:.04em;font-size:14px;opacity:.95}
+h1{font-size:clamp(26px,4.4vw,44px);line-height:1.18;margin:.25em 0 .3em;font-weight:900}
+header p{margin:0;max-width:44em}
+.lock{display:inline-flex;gap:8px;align-items:flex-start;background:rgba(255,255,255,.14);border-radius:10px;padding:8px 12px;margin-top:14px;font-size:14px}
+h2{font-size:clamp(21px,2.8vw,28px);line-height:1.25;margin:0 0 .6em;font-weight:900}
+h3{font-size:17px;margin:0 0 .4em}
+.app{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(16px,3vw,36px);align-items:start}
+@media(max-width:880px){.app{grid-template-columns:minmax(0,1fr)}}
+form{background:var(--mint);border-radius:14px;padding:clamp(16px,2.4vw,26px)}
+fieldset{border:0;padding:0;margin:0 0 16px}
+legend,label.t{display:block;font-weight:700;font-size:15px;margin-bottom:4px}
+.where{display:block;font-weight:500;font-size:12.5px;color:var(--sub);margin-top:1px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:420px){.row{grid-template-columns:minmax(0,1fr)}}
+.inp{display:flex;align-items:center;gap:6px;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:0 12px;min-height:50px}
+.inp:focus-within{border-color:var(--teal);outline:3px solid color-mix(in srgb,var(--teal) 30%,transparent)}
+.inp input{border:0;background:transparent;color:var(--ink);font:inherit;font-size:19px;font-weight:700;width:100%;padding:8px 0;text-align:right}
+.inp input::placeholder{color:#9db3b7;font-weight:500;font-size:15px}
+.inp input:focus{outline:none}
+.inp span{color:var(--sub);font-size:14px;white-space:nowrap}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1 1 0;min-height:48px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:inherit;font-weight:700;font-size:15px;padding:6px 10px;cursor:pointer;line-height:1.3}
+.seg button small{display:block;font-weight:500;font-size:12px}
+.seg button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.seg button:focus-visible,a.btn:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.hint{font-size:13px;color:var(--sub);margin:5px 0 0}
+.sub{font-size:13px;font-weight:900;color:var(--deep);letter-spacing:.04em;margin:18px 0 8px;padding-top:12px;border-top:1.5px dashed var(--line)}
+.err{color:#b3261e;font-size:13px;margin:4px 0 0}
+/* 結果 */
+.hero{background:var(--deep);color:#fff;border-radius:14px;padding:clamp(18px,3vw,28px)}
+.hero .lab{font-size:15px;margin:0;opacity:.92}
+.big{font-size:clamp(36px,6.4vw,60px);font-weight:900;line-height:1.05;margin:.12em 0 .1em;letter-spacing:-.01em}
+.big small{font-size:.4em;font-weight:700;margin-left:.15em}
+.big .tilde{font-size:.55em;margin:0 .12em;opacity:.85}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.kpi{background:rgba(255,255,255,.13);border-radius:10px;padding:10px 12px}
+.kpi b{display:block;font-size:clamp(19px,2.8vw,24px);line-height:1.2}
+.kpi span{font-size:13px;opacity:.92}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:clamp(16px,2.4vw,24px);margin-top:16px}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.col{border-radius:12px;padding:12px 14px;background:var(--mint)}
+.col.after{background:color-mix(in srgb,var(--orange) 14%,#fff)}
+.col h3{font-size:15px;margin:0 0 4px}
+.col .y{font-size:clamp(22px,3.4vw,30px);font-weight:900;line-height:1.15}
+.col .m{font-size:13px;color:var(--sub)}
+.bars{display:grid;gap:10px;margin-top:14px}
+.bar .top{display:flex;justify-content:space-between;gap:8px;font-size:14px;flex-wrap:wrap}
+.bar .top b{font-size:16px}
+.track{height:14px;background:var(--mint);border-radius:7px;overflow:hidden;margin-top:3px;position:relative}
+.fill{height:100%;background:var(--teal);border-radius:7px;transition:width .3s}
+.fill.hi{background:var(--orange)}
+.fill.lo{background:color-mix(in srgb,var(--orange) 55%,#fff)}
+@media(prefers-reduced-motion:reduce){.fill{transition:none}}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:12.5px;color:var(--sub);font-weight:700}
+tr.sum td{font-weight:900;border-top:2px solid var(--ink)}
+td.n{white-space:nowrap}
+.scroll{overflow-x:auto}
+@media(max-width:560px){table{font-size:13px}}
+.pts{margin:0;padding-left:1.25em}
+.pts li{margin:6px 0}
+.pts b{color:var(--deep)}
+.callout{border-left:5px solid var(--orange);background:color-mix(in srgb,var(--orange) 9%,#fff);border-radius:0 12px 12px 0;padding:12px 16px;margin-top:16px}
+.callout p{margin:0}
+/* 相談 */
+.cta{background:var(--teal);color:#fff}
+.cta h2{margin-bottom:.35em}
+.cta p{margin:0;max-width:46em}
+.ctas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+@media(max-width:760px){.ctas{grid-template-columns:minmax(0,1fr)}}
+a.btn{display:flex;flex-direction:column;justify-content:center;min-height:68px;background:#fff;color:var(--deep);text-decoration:none;border-radius:12px;padding:12px 16px;font-weight:900;font-size:18px;line-height:1.35}
+a.btn span{font-weight:500;font-size:13px;color:#2c4a51}
+a.btn.tel{background:var(--orange);color:#fff}
+a.btn.tel span{color:#fff;opacity:.95}
+.worries{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.worries li{background:rgba(255,255,255,.15);border-radius:999px;padding:5px 12px;font-size:14px}
+.gift{background:#fff;color:var(--ink);border:3px solid var(--orange);border-radius:14px;padding:clamp(16px,2.4vw,22px);margin-top:18px;max-width:760px}
+.gift-tag{display:inline-block;background:var(--orange);color:#fff;font-weight:900;font-size:13px;border-radius:999px;padding:3px 12px;margin:0 0 8px}
+.gift h3{font-size:clamp(18px,2.4vw,22px);line-height:1.4;color:var(--deep);margin:0 0 6px}
+.gift ul{margin:0;padding-left:1.2em}.gift li{margin:4px 0}
+.gift-how{margin:10px 0 0!important;font-size:14px;color:var(--sub)}
+details{background:var(--mint);border-radius:12px;padding:0 16px;margin-top:10px}
+summary{cursor:pointer;font-weight:700;padding:12px 0;list-style-position:outside}
+details[open]{padding-bottom:12px}
+.note{font-size:13px;color:var(--sub)}
+.note li{margin:4px 0}
+.note a{color:var(--deep)}
+footer.band{padding-block:28px}
+.fig{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;font-size:11.5px;margin-top:8px}
+.fig div{background:#fff;border:1px solid var(--line);border-radius:6px;padding:6px 4px;text-align:center;line-height:1.35}
+.fig div.on{border:2px solid var(--orange);font-weight:700}
+@media(max-width:480px){.fig{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div class="brand">TERRABO｜株式会社不動産Ｌａｂ（仙台市宮城野区）</div>
+  <h1>家を解体して更地にしたら、<br>土地の税金はいくらになる？</h1>
+  <p>毎年届く「固定資産税の課税明細書」の数字を入れるだけ。<b>今のまま（建物あり）</b>と<b>更地にしたあと</b>の、固定資産税・都市計画税の年額を並べて表示します。わからない欄は空けたままでも、おおよその額が出ます。</p>
+  <div class="lock" role="note"><span aria-hidden="true">🔒</span><span>入力した数字は、お使いのスマホ・パソコンの中だけで計算します。どこにも送信・保存しません（ページを閉じると消えます）。</span></div>
+ </div>
+</header>
+
+<main class="band">
+ <div class="wrap app">
+  <form id="f" autocomplete="off" novalidate>
+   <h2>明細書の数字を入れる</h2>
+   <fieldset><legend>入力のしかた</legend>
+    <div class="seg" id="mode">
+     <button type="button" data-v="easy">かんたん<small>評価額と面積だけ</small></button>
+     <button type="button" data-v="full">くわしく<small>明細書の項目どおり</small></button>
+    </div>
+   </fieldset>
+
+   <div class="sub">土地</div>
+   <fieldset><label class="t" for="val">土地の価格（評価額）<span class="where">明細書の土地の欄「価格」または「評価額」。土地が何筆かある場合は合計</span></label>
+    <div class="inp"><input id="val" type="text" inputmode="numeric" placeholder="例 12,000,000"><span>円</span></div><p class="err" id="valErr" hidden></p></fieldset>
+   <fieldset><label class="t" for="area">地積（土地の面積）<span class="where">明細書の「地積」または「課税地積」。合計でOK</span></label>
+    <div class="inp"><input id="area" type="text" inputmode="decimal" placeholder="例 165"><span>㎡</span></div></fieldset>
+
+   <div id="fullWrap">
+    <div class="row">
+     <fieldset><label class="t" for="small">小規模住宅用地の面積<span class="where">「小規模住宅用地」「小規模地積」など</span></label>
+      <div class="inp"><input id="small" type="text" inputmode="decimal" placeholder="空欄＝自動"><span>㎡</span></div></fieldset>
+     <fieldset><label class="t" for="gen">一般住宅用地の面積<span class="where">「一般住宅用地」「一般地積」など</span></label>
+      <div class="inp"><input id="gen" type="text" inputmode="decimal" placeholder="空欄＝自動"><span>㎡</span></div></fieldset>
+    </div>
+    <p class="hint" style="margin:-8px 0 14px">空欄のときは、土地全部を住宅1戸の敷地として、200㎡までを小規模、残りを一般住宅用地とみなします。</p>
+    <div class="row">
+     <fieldset><label class="t" for="kf">課税標準額（固定資産税）<span class="where">今年度の明細書の土地の「課税標準額」</span></label>
+      <div class="inp"><input id="kf" type="text" inputmode="numeric" placeholder="空欄＝自動"><span>円</span></div></fieldset>
+     <fieldset><label class="t" for="kt">課税標準額（都市計画税）<span class="where">同じ行の都市計画税の「課税標準額」</span></label>
+      <div class="inp"><input id="kt" type="text" inputmode="numeric" placeholder="空欄＝自動"><span>円</span></div></fieldset>
+    </div>
+    <p class="hint" style="margin:-8px 0 14px">明細書に「前年度課税標準額」も並んでいる場合がありますが、入れるのは<b>今年度の「課税標準額」</b>です。更地にした翌年度は、これが「前年度の額」になって計算に使われます。</p>
+   </div>
+
+   <fieldset><legend>都市計画税</legend>
+    <div class="seg" id="city">
+     <button type="button" data-v="1">かかっている<small>市街化区域（多くの住宅地）</small></button>
+     <button type="button" data-v="0">かかっていない<small>市街化調整区域など</small></button>
+    </div>
+   </fieldset>
+
+   <div class="sub">建物（解体するとかからなくなる分）</div>
+   <fieldset><label class="t" for="bval">建物の価格（評価額）<span class="where">明細書の家屋の欄「価格」または「評価額」。わからなければ空欄で（建物分0円で計算）</span></label>
+    <div class="inp"><input id="bval" type="text" inputmode="numeric" placeholder="例 3,000,000"><span>円</span></div></fieldset>
+   <p class="hint" style="margin-top:-8px">物置や車庫など建物が何棟かある場合は合計を入れてください。</p>
+  </form>
+
+  <section aria-live="polite">
+   <div class="hero" id="hero">
+    <p class="lab">更地にすると、税金（建物分を含む）は1年あたり</p>
+    <p class="big" id="up">—</p>
+    <p class="lab" id="upMonth">数字を入れると表示します</p>
+    <div class="kpis">
+     <div class="kpi"><span>今のまま（建物あり）</span><b id="kNow">—</b></div>
+     <div class="kpi"><span>更地にしたあと（土地のみ）</span><b id="kAfter">—</b></div>
+    </div>
+   </div>
+
+   <div class="card">
+    <h2 style="font-size:20px">年税額のくらべ</h2>
+    <div class="bars" id="bars"></div>
+    <div class="scroll" style="margin-top:14px">
+     <table id="tbl">
+      <thead><tr><th>年額</th><th>今のまま</th><th>更地（少なめ）</th><th>更地（多め）</th></tr></thead>
+      <tbody></tbody>
+     </table>
+    </div>
+    <p class="hint">「少なめ」「多め」の幅が出る理由は、下の「計算のしかた」をご覧ください。実際の額は、多くの場合この間に入ります。</p>
+   </div>
+
+   <div class="card">
+    <h2 style="font-size:20px">知っておきたい3つのこと</h2>
+    <ol class="pts">
+     <li><b>1月1日の状態で、その年度の税金が決まります。</b>年の途中で解体しても、その年度は「建物あり」のまま。1月1日に更地なら、その年度から更地の税金です。</li>
+     <li><b>令和9年度（2027年度）は評価替えの年です。</b>土地の評価額が見直されるので、今の明細書の数字で計算した額とは変わることがあります。</li>
+     <li><b>このページの数字は目安です。</b>正確な額は、仙台市の固定資産税課（宮城野区・若林区の土地は 022-214-8689）でご確認ください。</li>
+    </ol>
+    <div class="callout"><p>空き家のまま放っておくと、市から「特定空家」「管理不全空家」として勧告を受けた時点で、<b>建物があっても</b>この特例が外れます。解体・売却・活用のどれがよいかは、早めに比べておくのがおすすめです。</p></div>
+    <p style="margin:14px 0 0;font-weight:700"><a href="#soudan" style="color:var(--orange-deep)">解体費の目安と「売ったときの手取り比較」を無料でお作りします →</a></p>
+   </div>
+  </section>
+ </div>
+</main>
+
+<section class="band cta" id="soudan">
+ <div class="wrap">
+  <h2>解体する前に、一度ご相談ください</h2>
+  <p>「解体してから売る」「建物付きのまま売る」「解体費を差し引いて売る」——どれが手元に多く残るかは、土地によって違います。宮城野区を中心に、空き家・土地・相続した家の売却相談を無料でお受けしています。解体するかどうか決まっていなくても大丈夫です。</p>
+  <ul class="worries">
+   <li>相続した実家が空き家のまま</li><li>解体費がいくらかかるか知りたい</li><li>更地にすべきか迷っている</li><li>兄弟で分けるために売りたい</li>
+  </ul>
+  <div class="gift">
+   <p class="gift-tag">ご相談の方へ 無料特典</p>
+   <h3>「解体費の目安」と「売ったときの手取り比較」をお作りします</h3>
+   <ul>
+    <li>建物の広さ・構造から、解体費のおおよその額</li>
+    <li><b>建物付きのまま売る</b>場合と<b>更地にして売る</b>場合で、手元に残るお金の比較（仲介手数料・解体費・税金を差し引いた額）</li>
+    <li>相続した空き家の売却で使える「3,000万円特別控除」が使えそうかの目安</li>
+   </ul>
+   <p class="gift-how">電話・LINEで「手取り比較の特典希望」とお伝えください。売るかどうか決まっていなくても大丈夫です。</p>
+  </div>
+  <div class="ctas">
+   <a class="btn tel" href="tel:0222006626">電話で相談する<span>022-200-6626（8:30〜18:00）</span></a>
+   <a class="btn" href="https://lin.ee/qIx3wkI">LINEで相談する<span>写真や明細書を送って気軽に質問</span></a>
+   <a class="btn" href="https://www.terrabo.co.jp/baikyaku/">空き家・土地・相続の売却相談<span>TERRABOの売却相談ページへ</span></a>
+  </div>
+  <p style="margin-top:14px;font-size:14px">LINEで明細書の写真を送っていただく場合、お名前や住所の部分は隠していただいてかまいません。</p>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap note">
+  <h3 style="color:var(--ink)">計算のしかたとご注意</h3>
+  <details>
+   <summary>今のまま（建物あり）の計算</summary>
+   <ul>
+    <li>土地：住宅用地の特例で、課税標準額が下がっています。200㎡までの部分（小規模住宅用地）は評価額の1/6（都市計画税は1/3）、200㎡を超える部分（一般住宅用地）は1/3（都市計画税は2/3）。住宅の床面積の10倍までが上限です。</li>
+    <li>課税標準額を入れた場合はその額を、空欄の場合は上の割合で出した額を使います（今は多くの住宅用地がこの額で課税されています）。住宅用地にあたらない部分は評価額の70%で計算します。</li>
+    <li>建物：建物の価格（評価額）をそのまま課税標準額として計算します。新築住宅の減額などは入れていません。</li>
+   </ul>
+  </details>
+  <details>
+   <summary>更地にしたあとの計算（「少なめ」と「多め」の幅について）</summary>
+   <ul>
+    <li>更地になると住宅用地の特例がなくなり、「非住宅用地（商業地等）」として計算します。ただし、いきなり評価額そのままにはならず、<b>負担調整措置</b>で、課税標準額は評価額の70%が上限になります。</li>
+    <li><b>多め</b>：課税標準額＝評価額×70%（上限）で計算。地方税法では、用途が変わった土地などは近くの似た土地（類似土地）の水準に合わせて計算されることがあり、その水準が上限の70%のときの額です。</li>
+    <li><b>少なめ</b>：今年度の課税標準額（住宅用地の特例で下がった額）をもとに、負担調整措置の式（負担水準60%未満なら「前年度の課税標準額＋評価額×5%」、ただし評価額の20%〜60%の範囲）で計算した額です。この場合、その後も毎年、評価額の5%ずつ上がっていきます。</li>
+    <li>どちらで計算されるかは土地の状況や年度によって違うため、幅でお示ししています。</li>
+   </ul>
+  </details>
+  <details>
+   <summary>税率・端数・計算に入れていないもの</summary>
+   <ul>
+    <li>税率：固定資産税1.4%、都市計画税0.3%（仙台市）。課税標準額の1,000円未満、税額の100円未満は切り捨てています。</li>
+    <li>入れていないもの：土地の免税点（同じ区内の土地の課税標準額の合計が30万円未満）、土地が何筆かあって筆ごとに状況が違う場合の細かい計算、マンション・店舗併用住宅の割合、新築住宅の減額、解体後に建て替える場合の特例（住宅建替え中の土地）。</li>
+    <li>負担調整措置は令和8年度までの仕組みで計算しています。令和9年度以降の扱いは税制改正で決まります。</li>
+    <li>実際の税額を保証するものではありません。売却・解体のご判断は、仙台市の窓口や専門家にもご確認ください。</li>
+   </ul>
+  </details>
+  <h3 style="color:var(--ink);margin-top:18px">出典</h3>
+  <ul>
+   <li>仙台市「<a href="https://www.city.sendai.jp/sisanze-chose/kurashi/tetsuzuki/zekin/kekaku/tebiki/aramashi.html">固定資産税・都市計画税について</a>」（税率、住宅用地の特例、賦課期日、問い合わせ先）</li>
+   <li>仙台市「<a href="https://www.city.sendai.jp/sisanze-chose/kurashi/tetsuzuki/zekin/kekaku/tebiki/futanchose.html">税の負担調整措置について</a>」（住宅用地・非住宅用宅地の課税標準額の求め方）</li>
+   <li>地方税法 第349条の3の2・第702条の3（住宅用地の特例）、附則第17条（前年度課税標準額・比準課税標準額・地目の変換等）、附則第18条・第25条（商業地等の負担調整）（<a href="https://laws.e-gov.go.jp/law/325AC0000000226">e-Gov法令検索</a>）</li>
+  </ul>
+  <p style="margin-top:18px">TERRABO（株式会社不動産Ｌａｂ）｜宮城県仙台市宮城野区｜TEL <a href="tel:0222006626">022-200-6626</a>｜<a href="https://www.terrabo.co.jp/">www.terrabo.co.jp</a></p>
+ </div>
+</footer>
+
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const RATE_F=0.014, RATE_T=0.003;
+const state={mode:'easy',city:1};
+
+// 全角数字・カンマを許して数値に
+function num(id){
+  const raw=$(id).value.replace(/[０-９．]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/[,，\s円㎡]/g,'');
+  if(raw==='') return null;
+  const v=Number(raw);
+  return Number.isFinite(v)&&v>=0?v:NaN;
+}
+const floorTo=(x,u)=>Math.floor(x/u)*u;
+const tax=(base,rate)=>floorTo(floorTo(base,1000)*rate,100);
+
+// 非住宅用地（商業地等）の負担調整：前年度課税標準額 prev、評価額 v
+function nonRes(prev,v){
+  if(v<=0) return 0;
+  const lvl=prev/v;
+  if(lvl>0.7) return v*0.7;
+  if(lvl>=0.6) return prev;
+  return Math.min(Math.max(prev+v*0.05,v*0.2),v*0.6);
+}
+
+// 計算本体（テストからも使えるように公開）
+function calc(inp){
+  const {v,a,small,gen,kf,kt,bv,city}=inp;
+  let s=small, g=gen;
+  if(s==null&&g==null){ s=Math.min(a,200); g=Math.max(a-200,0); }
+  s=s||0; g=g||0;
+  if(s+g>a){ const k=a/(s+g); s*=k; g*=k; }
+  const n=a-s-g;
+  const vs=a>0?v*s/a:0, vg=a>0?v*g/a:0, vn=a>0?v*n/a:v;
+  const baseF=kf!=null?kf:vs/6+vg/3+vn*0.7;
+  const baseT=kt!=null?kt:vs/3+vg*2/3+vn*0.7;
+  const now={landF:tax(baseF,RATE_F), landT:city?tax(baseT,RATE_T):0, bldF:tax(bv||0,RATE_F), bldT:city?tax(bv||0,RATE_T):0};
+  const loF=nonRes(baseF,v), loT=nonRes(baseT,v);
+  const lo={landF:tax(loF,RATE_F), landT:city?tax(loT,RATE_T):0, bldF:0, bldT:0};
+  const hi={landF:tax(v*0.7,RATE_F), landT:city?tax(v*0.7,RATE_T):0, bldF:0, bldT:0};
+  // 少なめの場合の、その後の上がり方（5年分）
+  const steps=[]; let pf=baseF, pt=baseT;
+  for(let i=0;i<5;i++){ pf=nonRes(pf,v); pt=nonRes(pt,v); steps.push(tax(pf,RATE_F)+(city?tax(pt,RATE_T):0)); }
+  const tot=o=>o.landF+o.landT+o.bldF+o.bldT;
+  return {now,lo,hi,totNow:tot(now),totLo:Math.min(tot(lo),tot(hi)),totHi:Math.max(tot(lo),tot(hi)),loBase:{f:loF,t:loT},baseF,baseT,steps,parts:{s,g,n}};
+}
+window.TERRABO_calc=calc;
+
+const yen=x=>Math.round(x).toLocaleString('ja-JP');
+const man=x=>{const m=x/10000; return (m>=100?Math.round(m):Math.round(m*10)/10).toLocaleString('ja-JP');};
+
+function seg(id,key){
+  const el=$(id);
+  el.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+    state[key]=key==='city'?Number(b.dataset.v):b.dataset.v; paint(); render();
+  }));
+}
+function paint(){
+  $('mode').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===state.mode)));
+  $('city').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.v)===state.city)));
+  $('fullWrap').hidden=state.mode!=='full';
+}
+
+function render(){
+  const v=num('val'), a=num('area');
+  const full=state.mode==='full';
+  const inp={v,a,small:full?num('small'):null,gen:full?num('gen'):null,kf:full?num('kf'):null,kt:full?num('kt'):null,bv:num('bval')||0,city:state.city};
+  const bad=[v,a,inp.small,inp.gen,inp.kf,inp.kt,num('bval')].some(x=>Number.isNaN(x));
+  $('valErr').hidden=!bad; $('valErr').textContent=bad?'数字だけを入れてください（カンマは入れても大丈夫です）':'';
+  const tb=document.querySelector('#tbl tbody');
+  if(bad||!v||!a){
+    $('up').textContent='—'; $('upMonth').textContent='土地の評価額と地積を入れると表示します';
+    $('kNow').textContent='—'; $('kAfter').textContent='—'; $('bars').innerHTML=''; tb.innerHTML=''; return;
+  }
+  const r=calc(inp);
+  const dLo=r.totLo-r.totNow, dHi=r.totHi-r.totNow;
+  const sign=x=>x>=0?'＋':'−';
+  if(Math.round(dLo/1000)===Math.round(dHi/1000)){
+    $('up').innerHTML=`${sign(dHi)}${man(Math.abs(dHi))}<small>万円／年</small>`;
+    $('upMonth').textContent=`月あたり 約${yen(Math.abs(dHi)/12)}円${dHi>=0?'の負担増':'の負担減'}`;
+  }else{
+    $('up').innerHTML=`${sign(dLo)}${man(Math.abs(dLo))}<span class="tilde">〜</span>${sign(dHi)}${man(Math.abs(dHi))}<small>万円／年</small>`;
+    $('upMonth').textContent=`月あたり ${sign(dLo)}${yen(Math.abs(dLo)/12)}〜${sign(dHi)}${yen(Math.abs(dHi)/12)}円（＋は負担増、−は負担減）`;
+  }
+  $('kNow').textContent=`${yen(r.totNow)}円`;
+  $('kAfter').textContent=r.totLo===r.totHi?`${yen(r.totHi)}円`:`${yen(r.totLo)}〜${yen(r.totHi)}円`;
+  const mx=Math.max(r.totNow,r.totHi,1);
+  const bar=(lab,val,cls,extra='')=>`<div class="bar"><div class="top"><span>${lab}</span><b>${yen(val)}円</b></div><div class="track"><div class="fill ${cls}" style="width:${val/mx*100}%"></div></div>${extra}</div>`;
+  $('bars').innerHTML=bar('今のまま（建物あり）',r.totNow,'')+bar('更地（少なめ）',r.totLo,'lo')+bar('更地（多め）',r.totHi,'hi');
+  const row=(lab,k,cls='')=>`<tr class="${cls}"><td>${lab}</td><td class="n">${yen(k(r.now))}</td><td class="n">${yen(k(r.lo))}</td><td class="n">${yen(k(r.hi))}</td></tr>`;
+  tb.innerHTML=
+    row('土地 固定資産税',o=>o.landF)+
+    (state.city?row('土地 都市計画税',o=>o.landT):'')+
+    row('建物 固定資産税',o=>o.bldF)+
+    (state.city?row('建物 都市計画税',o=>o.bldT):'')+
+    row('合計（円）',o=>o.landF+o.landT+o.bldF+o.bldT,'sum')+
+    `<tr><td>土地の課税標準額（固定）</td><td class="n">${yen(floorTo(r.baseF,1000))}</td><td class="n">${yen(floorTo(r.loBase.f,1000))}</td><td class="n">${yen(floorTo(v*0.7,1000))}</td></tr>`+
+    `<tr><td colspan="4" style="text-align:left;color:var(--sub);font-size:13px">「少なめ」で計算された場合、その後は毎年上がります（土地の税額の合計）：${r.steps.map((x,i)=>`${i+1}年目 ${yen(x)}円`).join('、')}（評価額が変わらない場合）</td></tr>`;
+}
+
+seg('mode','mode'); seg('city','city');
+['val','area','small','gen','kf','kt','bval'].forEach(id=>$(id).addEventListener('input',render));
+// 金額欄はフォーカスを外したらカンマ区切りに
+['val','kf','kt','bval'].forEach(id=>$(id).addEventListener('blur',()=>{const x=num(id); if(x!=null&&!Number.isNaN(x)) $(id).value=x.toLocaleString('ja-JP');}));
+paint(); render();
+})();
+</script>
+</body>
+</html>
